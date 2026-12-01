@@ -7,17 +7,12 @@
 import { useEffect, useState, useCallback } from 'react'
 import { SignedIn, SignedOut, SignInButton, useUser } from '@clerk/clerk-react'
 import ClerkProvider from './auth/ClerkProvider'
-import { loadWatchlist, saveWatchlist, firestoreReady } from '~/lib/watchlist'
+import { loadWatchlist, saveWatchlist, firestoreReady, parseLiveStatus, type Live } from '~/lib/watchlist'
 
 export interface Channel {
   slug: string
   name: string
   url: string
-}
-
-interface Live {
-  status: 'up' | 'degraded' | 'down' | 'unknown'
-  ms: number | null
 }
 
 const hasClerk = Boolean(import.meta.env.PUBLIC_CLERK_PUBLISHABLE_KEY)
@@ -45,10 +40,8 @@ function Panel({ channels, apiBase }: { channels: Channel[]; apiBase: string }) 
       try {
         const res = await fetch(`${apiBase}/api/status`, { cache: 'no-store' })
         if (!res.ok) return
-        const data = await res.json()
-        if (!alive || !Array.isArray(data?.services)) return
-        const map: Record<string, Live> = {}
-        for (const s of data.services) map[s.slug] = { status: s.status ?? 'unknown', ms: s.ms ?? null }
+        const map = parseLiveStatus(await res.json())
+        if (!alive || !map) return
         setLive(map)
       } catch { /* board keeps last known */ }
     }

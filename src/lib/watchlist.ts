@@ -56,3 +56,21 @@ export async function saveWatchlist(clerkUserId: string, slugs: string[]): Promi
     { merge: true },
   )
 }
+
+export interface Live {
+  status: 'up' | 'degraded' | 'down' | 'unknown'
+  ms: number | null
+}
+
+export function parseLiveStatus(data: unknown): Record<string, Live> | null {
+  if (!data || typeof data !== 'object' || !('services' in data) || !Array.isArray(data.services)) return null
+  const live: Record<string, Live> = Object.create(null)
+  for (const service of data.services) {
+    if (!service || typeof service !== 'object' || typeof service.slug !== 'string' || !service.slug) continue
+    const status = service.status === 'up' || service.status === 'degraded' || service.status === 'down'
+      ? service.status : 'unknown'
+    const ms = typeof service.ms === 'number' && Number.isFinite(service.ms) && service.ms >= 0 ? service.ms : null
+    live[service.slug] = { status, ms }
+  }
+  return live
+}
