@@ -1,0 +1,21 @@
+{
+  "$schema": "https://oriz.in/oriz.schema.json",
+  "name": "Status",
+  "path": "/status/",
+  "category": "status",
+  "description": "**Custom uptime + status page for the oriz.in fleet — Cloudflare Workers cron + KV, Astro static front-end.**",
+  "status": "live",
+  "icon": "folder",
+  "items": [
+    {
+      "name": ".gitkeep",
+      "path": "/status/.gitkeep/",
+      "status": "planned"
+    },
+    {
+      "name": "sign-in",
+      "path": "/status/sign-in/",
+      "status": "live"
+    }
+  ]
+}
