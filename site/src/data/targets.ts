@@ -37,7 +37,7 @@ export const TARGETS: Target[] = [
   { slug: 'image', name: 'image.oriz.in', url: 'https://image.oriz.in', category: 'app', status: 'live' },
   { slug: 'text', name: 'text.oriz.in', url: 'https://text.oriz.in', category: 'app', status: 'live' },
   { slug: 'qr', name: 'qr.oriz.in', url: 'https://qr.oriz.in', category: 'app', status: 'live' },
-  { slug: 'finance', name: 'finance.oriz.in', url: 'https://finance.oriz.in', category: 'app', status: 'live' },
+  { slug: 'finance', name: 'oriz.in/money/', url: 'https://oriz.in/money/', category: 'app', status: 'live' },
   { slug: 'dev', name: 'dev.oriz.in', url: 'https://dev.oriz.in', category: 'app', status: 'live' },
   { slug: 'convert', name: 'convert.oriz.in', url: 'https://convert.oriz.in', category: 'app', status: 'live' },
   { slug: 'data', name: 'data.oriz.in', url: 'https://data.oriz.in', category: 'app', status: 'live' },
