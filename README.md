@@ -2,7 +2,7 @@
 
 **Custom uptime + status page for the oriz.in fleet — Cloudflare Workers cron + KV, Astro static front-end.**
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/chirag127/oriz-status?style=flat)](https://github.com/chirag127/oriz-status/stargazers)
 [![Last commit](https://img.shields.io/github/last-commit/chirag127/oriz-status)](https://github.com/chirag127/oriz-status/commits)
 [![Astro](https://img.shields.io/badge/astro-6-ff5d01)](https://astro.build/)
@@ -134,7 +134,7 @@ Issues and PRs welcome. Conventional commits — they **are** the changelog.
 
 ## License
 
-MIT © Chirag Singhal — chirag@oriz.in
+AGPL-3.0-or-later © Chirag Singhal — chirag@oriz.in
 
 ## Status / roadmap
 
