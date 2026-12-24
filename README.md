@@ -2,7 +2,7 @@
 
 **Custom uptime + status page for the oriz.in fleet — Cloudflare Workers cron + KV, Astro static front-end.**
 
-[![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/chirag127/oriz-status?style=flat)](https://github.com/chirag127/oriz-status/stargazers)
 [![Last commit](https://img.shields.io/github/last-commit/chirag127/oriz-status)](https://github.com/chirag127/oriz-status/commits)
 [![Astro](https://img.shields.io/badge/astro-6-ff5d01)](https://astro.build/)
@@ -80,6 +80,7 @@ _Live status board at [status.oriz.in](https://status.oriz.in)._
 ## Quick start
 
 ```bash
+cd site
 pnpm install
 pnpm dev                    # local dev server (astro dev)
 pnpm build                  # static build → dist/
@@ -101,6 +102,11 @@ Served by the `status-api` worker (base `https://status-api.oriz.in`):
 | `GET /api/status` | Current state of every monitored target |
 | `GET /api/uptime?slug=<slug>&days=30` | Rolling uptime history for one target |
 | `GET /api/incidents` | Recent incidents (last 50) |
+
+Uptime windows default to 30 days when absent, malformed, or nonfinite. Finite
+fractional windows are rounded down, then clamped to 1–90 days. The dashboard
+reports missing observations as unknown; only a fully observed, all-up fleet
+is shown as operational.
 
 ## Configuration
 
@@ -134,7 +140,7 @@ Issues and PRs welcome. Conventional commits — they **are** the changelog.
 
 ## License
 
-AGPL-3.0-or-later © Chirag Singhal — chirag@oriz.in
+MIT © Chirag Singhal — chirag@oriz.in
 
 ## Status / roadmap
 

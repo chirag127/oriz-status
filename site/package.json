@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Custom status page + uptime monitoring for the oriz.in family. CF Worker cron + KV + Astro static. Replaces UptimeRobot.",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "packageManager": "pnpm@10.34.3",
   "engines": {
     "node": ">=22.12.0"

@@ -19,10 +19,12 @@ describe('clampDays', () => {
     expect(clampDays('1000')).toBe(90)
     expect(clampDays('45')).toBe(45)
   })
-  it('coerces non-numeric to the max-clamp floor via NaN→max(1,NaN)=1', () => {
-    // Number('abc') === NaN; Math.max(1, NaN) === NaN; Math.min(90, NaN) === NaN.
-    // Guard the documented behavior: it is not a finite in-range value.
-    expect(Number.isNaN(clampDays('abc'))).toBe(true)
+  it('defaults malformed and nonfinite windows to 30', () => {
+    for (const raw of ['abc', 'NaN', 'Infinity', '-Infinity']) expect(clampDays(raw)).toBe(30)
+  })
+  it('floors fractional windows before clamping', () => {
+    expect(clampDays('2.9')).toBe(2)
+    expect(clampDays('0.9')).toBe(1)
   })
 })
 

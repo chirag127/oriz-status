@@ -51,27 +51,33 @@ const toc = [
         const res = await fetch(apiBase + '/api/status', { cache: 'no-store' })
         if (!res.ok) throw new Error('http ' + res.status)
         const data = await res.json()
-        if (!data || !Array.isArray(data.services)) return
-        let up = 0, down = 0
+        if (!data || !Array.isArray(data.services)) throw new Error('invalid status snapshot')
+        const services = new Map()
         for (const s of data.services) {
-          const el = document.querySelector('[data-slug="' + s.slug + '"]')
-          if (!el) continue
-          const lamp = el.querySelector('.lamp')
-          const lat = el.querySelector('[data-ms]')
-          lamp.classList.remove('pulse')
-          const st = s.status === 'up' ? 'up' : s.status === 'degraded' ? 'degraded' : 'down'
+          if (s && typeof s.slug === 'string') services.set(s.slug, s)
+        }
+        let up = 0, down = 0, degraded = 0, unknown = 0
+        const tiles = document.querySelectorAll('[data-slug]')
+        for (const el of tiles) {
+          const s = services.get(el.dataset.slug)
+          const st = s && (s.status === 'up' || s.status === 'degraded' || s.status === 'down') ? s.status : 'unknown'
           el.dataset.status = st
+          el.querySelector('.lamp').classList.remove('pulse')
+          el.querySelector('[data-ms]').textContent = fmtMs(s && typeof s.ms === 'number' && Number.isFinite(s.ms) && s.ms >= 0 ? s.ms : null)
           if (st === 'up') up++
           else if (st === 'down') down++
-          lat.textContent = fmtMs(s.ms)
+          else if (st === 'degraded') degraded++
+          else unknown++
         }
-        const total = document.querySelectorAll('[data-slug]').length
+        const total = tiles.length
         const hero = document.getElementById('hero')
         const eyebrow = document.getElementById('hero-eyebrow')
         const title = document.getElementById('hero-title')
-        if (down === 0) { hero.dataset.state = 'up'; eyebrow.textContent = 'All channels up'; title.textContent = 'All systems operational' }
-        else if (down < total / 4) { hero.dataset.state = 'degraded'; eyebrow.textContent = 'Partial outage'; title.textContent = 'Degraded' }
-        else { hero.dataset.state = 'down'; eyebrow.textContent = 'Major outage'; title.textContent = 'Major outage' }
+        if (total > 0 && up === total) { hero.dataset.state = 'up'; eyebrow.textContent = 'All channels up'; title.textContent = 'All systems operational' }
+        else if (down > 0 && down >= total / 4) { hero.dataset.state = 'down'; eyebrow.textContent = 'Major outage'; title.textContent = 'Major outage' }
+        else if (down > 0 || degraded > 0) { hero.dataset.state = 'degraded'; eyebrow.textContent = down ? 'Partial outage' : 'Degraded channels'; title.textContent = 'Degraded' }
+        else { hero.dataset.state = 'unknown'; eyebrow.textContent = 'Awaiting observations'; title.textContent = 'Status incomplete' }
+        if (unknown) eyebrow.textContent += ' · ' + unknown + ' unknown'
         document.getElementById('hero-up').textContent = up
         document.getElementById('hero-ts').textContent = fmtTs(data.at)
       } catch (e) {
@@ -79,6 +85,13 @@ const toc = [
         document.getElementById('hero-title').textContent = 'Status unavailable'
         document.getElementById('hero-eyebrow').textContent = 'Unable to reach the status API'
         document.getElementById('hero').dataset.state = 'unknown'
+        document.getElementById('hero-up').textContent = '—'
+        document.getElementById('hero-ts').textContent = '--:--'
+        for (const el of document.querySelectorAll('[data-slug]')) {
+          el.dataset.status = 'unknown'
+          el.querySelector('.lamp').classList.remove('pulse')
+          el.querySelector('[data-ms]').textContent = '—'
+        }
       }
     }
 

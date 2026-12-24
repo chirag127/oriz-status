@@ -56,9 +56,10 @@ export interface UptimeReport {
   daily: { day: string; up: number; total: number; pct: number | null }[]
 }
 
-/** Clamp the `days` query param into the supported 1..90 window. */
+/** Default malformed/nonfinite windows to 30; floor finite days and clamp to 1..90. */
 export function clampDays(raw: string | null): number {
-  return Math.min(90, Math.max(1, Number(raw ?? '30')))
+  const days = Number(raw ?? '30')
+  return Number.isFinite(days) ? Math.min(90, Math.max(1, Math.floor(days))) : 30
 }
 
 /**
