@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="oriz-static">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,12 +8,41 @@
 <meta http-equiv="refresh" content="0; url=https://status.oriz.in/">
 <meta name="description" content="Custom uptime + status page for the oriz.in fleet. Redirecting to status.oriz.in.">
 <script>location.replace("https://status.oriz.in/");</script>
-<style>body{font:16px/1.6 system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1rem;color:#e2e8f0;background:#0b1120}a{color:#38bdf8}</style>
+  <link rel="stylesheet" href="./oriz-design.css" />
+  <script>
+    const theme = matchMedia('(prefers-color-scheme: dark)');
+    const applyTheme = () => document.documentElement.classList.toggle('dark', theme.matches);
+    applyTheme();
+    theme.addEventListener('change', applyTheme);
+  </script>
+  <style>
+    .oriz-static .oriz-page { max-width: 52rem; padding-block: clamp(2rem, 6vw, 4rem); }
+    h1 { margin-block: 1rem; }
+    h2 { margin-block: 2rem .75rem; }
+    a { color: var(--primary); }
+    .badge, .tag, .kicker { color: var(--muted-foreground); font-size: .875rem; letter-spacing: .06em; text-transform: uppercase; }
+    .lede, .lead, .tagline, .tech, .muted, .note, .sub { color: var(--muted-foreground); }
+    .grad, .mono, .dot, h1 .a { color: var(--primary); }
+    .cta, .cta-row, .links { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.5rem 2rem; }
+    .btn, .cta > a, .links > a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .6rem 1rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); color: var(--card-foreground); font-size: 1rem; font-weight: 600; }
+    .btn:hover, .cta > a:hover, .links > a:hover { background: var(--muted); }
+    .btn.primary, .btn.btn--primary, .cta > .primary, .links > .primary, :is(.btn.primary, .btn.btn--primary, .cta > .primary, .links > .primary):hover { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+    .oriz-card, section { margin-block: 1.5rem; }
+    .oriz-grid .oriz-card { margin: 0; }
+    .oriz-card > b { display: block; }
+    .oriz-card > span { color: var(--muted-foreground); }
+    code { background: var(--muted); border-radius: var(--radius-sm); padding: .1rem .35rem; font-size: .9em; }
+    li { margin-block: .35rem; }
+    footer { margin-top: 2.5rem; font-size: 1rem; }
+  </style>
 </head>
 <body>
+  <a class="oriz-skip" href="#main">Skip to content</a>
+  <main id="main" tabindex="-1" class="oriz-page oriz-reading">
 <h1>oriz-status</h1>
 <p>Custom uptime + status page for the oriz.in fleet — Cloudflare Workers + KV.</p>
 <p>Redirecting to <a href="https://status.oriz.in/">status.oriz.in</a>…</p>
 <p><a href="https://github.com/chirag127/oriz-status">View the repository on GitHub</a></p>
+  </main>
 </body>
 </html>

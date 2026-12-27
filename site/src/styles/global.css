@@ -1,4 +1,5 @@
 @import '@chirag127/oriz-design/globals.css';
+@import '@chirag127/oriz-shell/shell.css';
 @source '../../node_modules/@chirag127/oriz-shell/src';
 
 :root {

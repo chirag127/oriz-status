@@ -1,8 +1,18 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { experimental_AstroContainer as AstroContainer } from 'astro/container'
 import { TARGETS } from '../src/data/targets'
 import StatusGrid from '../src/components/StatusGrid.astro'
 import { GET as feedGet } from '../src/pages/feed.xml'
+
+// Rendering must stay offline; the public status API is never a test fixture.
+beforeEach(() => {
+  vi.stubGlobal('fetch', () => {
+    throw new Error('Network requests are denied in status render tests')
+  })
+})
+afterEach(() => {
+  vi.unstubAllGlobals()
+})
 
 /*
  * Container-API render smoke tests — server-side, no browser. We render the
