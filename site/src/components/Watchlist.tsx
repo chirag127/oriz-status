@@ -6,7 +6,7 @@
  */
 import { useEffect, useState, useCallback } from 'react'
 import { SignedIn, SignedOut, SignInButton, useUser } from '@clerk/clerk-react'
-import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-shell'
+import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-ui'
 import ClerkProvider from './auth/ClerkProvider'
 import { loadWatchlist, saveWatchlist, firestoreReady, parseLiveStatus, type Live } from '~/lib/watchlist'
 

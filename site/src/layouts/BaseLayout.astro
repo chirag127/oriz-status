@@ -1,8 +1,20 @@
 ---
 import '~/styles/global.css'
-import Base from '@chirag127/oriz-shell/BaseLayout.astro'
-import Footer from '@chirag127/oriz-shell/Footer.astro'
-import Header from '@chirag127/oriz-shell/Header.astro'
+import Base from '@chirag127/oriz-astro/BaseLayout.astro'
+import Footer from '@chirag127/oriz-astro/Footer.astro'
+import Header from '@chirag127/oriz-astro/Header.astro'
+
+const footerPolicy = {
+  home: { label: 'Oriz home', href: 'https://oriz.in/' },
+  legal: [
+    { label: 'Privacy policy', href: 'https://oriz.in/legal/privacy/' },
+    { label: 'Terms of use', href: 'https://oriz.in/legal/terms/' },
+    { label: 'Cookies', href: 'https://oriz.in/legal/cookies/' },
+  ],
+  license: 'MIT',
+  sourceHref: 'https://github.com/chirag127/oriz-status',
+  copyright: 'Open source under ',
+};
 
 interface Props {
   title?: string
@@ -27,7 +39,7 @@ const more = [
   <link slot="head" rel="manifest" href="/manifest.webmanifest" />
   <link slot="head" rel="alternate" type="application/rss+xml" title="oriz status incidents" href="/feed.xml" />
   <link slot="head" rel="preconnect" href="https://status-api.oriz.in" crossorigin />
-  <Header slot="header" name="Oriz Status" homeHref="/" badge="ST" section="Status" nav={nav} />
+  <Header slot="header" name="Oriz" homeHref="/" badge="ST" section="Status" nav={nav} />
   <slot />
-  <Footer slot="footer" name="Oriz Status" blurb="Live status of every oriz.in site and API. Probes every 5 minutes, cached 60 seconds, all times IST." sectionTitle="Status" links={nav} more={more} />
+  <Footer {...footerPolicy} slot="footer" name="Oriz Status" blurb="Live status of every oriz.in site and API. Probes every 5 minutes, cached 60 seconds, all times IST." sectionTitle="Status" links={nav} more={more} />
 </Base>

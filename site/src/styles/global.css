@@ -1,6 +1,6 @@
-@import '@chirag127/oriz-design/globals.css';
-@import '@chirag127/oriz-shell/shell.css';
-@source '../../node_modules/@chirag127/oriz-shell/src';
+@import '@chirag127/oriz-theme/globals.css';
+@import '@chirag127/oriz-theme/shell.css';
+@import "@chirag127/oriz-astro/sources.css";
 
 :root {
   --up: #15803d;
@@ -14,7 +14,6 @@
   --down: #f97066;
   --unknown: #6b7280;
 }
-html { font-size: 18px; }
 body { line-height: 1.6; }
 .mono, .num { font-variant-numeric: tabular-nums; }
 
